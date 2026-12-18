@@ -6,12 +6,12 @@ Samudra is an installable, offline-first maritime and general assistant PWA. Its
 
 Use Node.js 20 or newer. Run `npm install` once, then `npm start` in this directory and open `http://127.0.0.1:4173`.
 
-By default, on first online launch Samudra starts downloading the compact 0.5B model for offline use. You can turn this off in **Profile → On-device model manager**. Model files are too large for a normal PWA install package; browsers do not permit an app to silently include a several-hundred-megabyte model in the install click. After the first download, the browser caches model files and loads them automatically on later launches. WebGPU, storage and memory support vary by browser and device. For the larger model, select it in Profile and download it while online.
+By default, on first online launch Samudra prepares the compact SmolLM2 135M CPU/WASM model (about 180 MB of model files). It does not require WebGPU and is intended to work in a wider range of modern Android browsers. A larger Qwen2.5 CPU/WASM model is also available. You can turn off automatic preparation in **Profile → On-device model manager**. Browsers cannot silently include large model files in the PWA install; they download separately and are cached for offline use. Browser storage, memory, WebAssembly and GPU support vary, so no model can be guaranteed on every Android device. If a device has no usable model runtime, document search and the built-in maritime guides still work.
 
 ## Assistant modes
 
 - **General** searches matching personal documents and maritime guides, then combines relevant excerpts with the assistant’s general knowledge. If the local model is unavailable, it shows matching source excerpts. If configured and explicitly enabled, Online AI can answer through the server provider.
-- **Local** searches only documents imported into this browser profile. Without a model, it shows matching passages with page or sheet references. With a model, it answers from those passages only.
+- **Local** searches only documents imported into this browser profile. With a model, it answers only from matching passages; resource titles and page or sheet references appear at the end, while the answer stays free of file paths and page markers.
 - **Maritime** searches only the bundled maritime articles. It does not search personal documents.
 
 Conversation history is filtered by mode before it is sent to an AI model. Local and Maritime remain isolated from each other. Online AI is off by default; when enabled, the selected mode’s question and matching excerpts are sent to the configured provider. API keys remain on the Node server and are never put in browser code.
