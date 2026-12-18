@@ -1,0 +1,20 @@
+{
+  "name": "samudra-ai",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Samudra AI offline-first maritime learning and productivity PWA",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "npm run build && node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.89",
+    "esbuild": "^0.28.2",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}

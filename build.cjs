@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const esbuild=require('esbuild');
+const root=__dirname;
+const vendor=path.join(root,'vendor');
+fs.mkdirSync(vendor,{recursive:true});
+fs.copyFileSync(require.resolve('pdfjs-dist/legacy/build/pdf.worker.mjs'),path.join(vendor,'pdf.worker.mjs'));
+fs.copyFileSync(require.resolve('mammoth/mammoth.browser.min.js'),path.join(vendor,'mammoth.browser.min.js'));
+esbuild.buildSync({entryPoints:[path.join(root,'document-tools.js')],bundle:true,minify:true,format:'iife',platform:'browser',target:['es2022'],outfile:path.join(vendor,'document-tools.bundle.js'),legalComments:'inline'});
+esbuild.buildSync({entryPoints:[path.join(root,'model-manager.js')],bundle:true,minify:true,format:'iife',platform:'browser',target:['es2022'],outfile:path.join(vendor,'model-manager.bundle.js'),legalComments:'inline'});
+console.log('Browser bundles built.');
