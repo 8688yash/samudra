@@ -25,7 +25,10 @@ const extras={
  'GMDSS & Maritime Signals':['GMDSS and signals · Radio references','This topic brings together the GMDSS framework and maritime signal references used for distress, urgency, safety and routine communications.',['Study','Separate equipment and carriage requirements from message procedures, signal publications and equipment manuals. Use current approved references and qualified training.'],['Use','Samudra cannot transmit, receive or validate distress communications.'],'GMDSS & Signals'],
  'Port State Control':['Port State Control · Ship inspections','Port State Control is inspection of foreign ships in national ports to check compliance with applicable international instruments and whether ships are manned and operated appropriately.',['Procedures','IMO procedures support consistent inspection, deficiency identification and control actions. Regional regimes and national authorities carry out inspections under relevant conventions.'],['Use','This guide cannot guarantee an inspection outcome. Maintain certificates, records, equipment and crew readiness using current authority requirements and the vessel SMS.'],'Port State Control']
 };
-for(const [key,[title,lead,h1,b1,h2,b2,h3,b3,source]] of Object.entries(extras))if(!window.SAMUDRA_ARTICLES[key])window.SAMUDRA_ARTICLES[key]={title,lead,sections:[[h1,b1],[h2,b2],[h3,b3]],source};
+for(const [key,record] of Object.entries(extras))if(!window.SAMUDRA_ARTICLES[key]){
+ const [title,lead,...tail]=record,source=tail.at(-1),sections=tail.slice(0,-1).filter(pair=>Array.isArray(pair)&&typeof pair[0]==='string'&&typeof pair[1]==='string').map(([heading,body])=>[heading,body]);
+ window.SAMUDRA_ARTICLES[key]={title,lead,sections,source};
+}
 const K=window.SAMUDRA_KNOWLEDGE;
 K.checked='2026-12-18';
 K.sources['Port State Control']={url:'https://www.imo.org/en/ourwork/iiis/pages/port%20state%20control.aspx',label:'IMO · Port State Control',kind:'Official IMO overview',edition:'Includes 2025 Procedures for Port State Control; check current IMO and regional regime guidance.'};

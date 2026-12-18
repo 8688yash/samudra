@@ -25,7 +25,7 @@ for(const [prefix,target,title] of [
 const getGroup=prefix=>byPrefix(all,prefix);
 const p=getGroup('Voyage planning and bridge watch');if(p)add(passage,'Voyage appraisal, lookout and bridge team',p.children);
 const r=getGroup('Radar, ARPA and target plotting');if(r)add(radar,'Radar observations, manual plotting and ARPA',r.children);
-const sensors=getGroup('Gyro compass, GNSS, AIS and VDR');if(sensors){for(const n of sensors.children){if(n.title.startsWith('Gyro'))add(compass,'Gyro compass system and repeater checks',[n]);else if(n.title.startsWith('AIS'))add(ais,'AIS information and limitations',[n]);else add(nav,'GNSS and voyage data recorder',[n])}}
+const sensors=getGroup('Gyro compass, GNSS, AIS and VDR');if(sensors){for(const n of sensors.children||[]){if(n.title.startsWith('Gyro'))add(compass,'Gyro compass system and repeater checks',[n]);else if(n.title.startsWith('AIS'))add(ais,'AIS information and limitations',[n]);else add(nav,'GNSS and voyage data recorder',[n])}}
 const cg=getGroup('Cargo planning, heavy lifts and cargo securing');if(cg)add(cargo,'Port rotation, heavy lifts and cargo securing',cg.children);
 const st=getGroup('Stability, loadicator and hull-girder strength');if(st)add(stability,'Loadicator, inclining experiment and hull strength',st.children);
 const sc=getGroup('Ship construction · introductory Semester II lesson');if(sc)add(ship,'Ship construction, welded joints and structural continuity',sc.children);
