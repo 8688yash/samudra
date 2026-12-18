@@ -18,7 +18,7 @@ function samudraResources(docs=[],guides=[],citations=[]){
   for(const d of docs){const name=samudraDisplayName(d.name);const rawLabel=String(d.label||'').trim();const label=/^page\s*/i.test(rawLabel)?`page ${rawLabel.replace(/^page\s*/i,'')}`:rawLabel;const title=`${name}${label?` · ${label}`:''}`;const key=`doc:${title.toLowerCase()}`;if(!seen.has(key)){seen.add(key);rows.push({title})}}
   for(const g of guides){const title=String(g.title||g.key||'Maritime learning guide').replace(/[<>]/g,'');const key=`guide:${title.toLowerCase()}`;if(!seen.has(key)){seen.add(key);rows.push({title,url:g.url})}}
   for(const c of citations){if(!c?.url?.startsWith('https://'))continue;const title=String(c.title||c.url).replace(/[<>]/g,'');const key=`url:${c.url}`;if(!seen.has(key)){seen.add(key);rows.push({title,url:c.url})}}
-  if(!rows.length)return'\n\n## Resources\n\n- No specific source was cited for this answer.';
+  if(!rows.length)return'\n\n## Resources\n\n- No external source was consulted; this response uses the selected assistant model’s general knowledge.';
   return `\n\n## Resources\n\n${rows.slice(0,8).map(x=>`- ${x.url?`[${x.title}](${x.url})`:x.title}`).join('\n')}`;
 }
 function samudraFinalAnswer(answer,docs=[],guides=[],citations=[]){
@@ -31,7 +31,7 @@ function samudraLocalDigest(hits){
     const sentences=text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)?.map(x=>x.trim()).filter(Boolean)||[text];
     return sentences.slice(0,3).map(sentence=>`- ${sentence.slice(0,320)}${sentence.length>320?'…':''}`).join('\n');
   });
-  return `## Answer\n\nI found relevant passages in your local documents. Here are the key points available in those passages.\n\n## Relevant details\n\n${lines.join('\n')}\n\nThis is a structured excerpt summary, not an AI interpretation. Load a CPU / WASM or WebGPU model in Settings to ask follow-up questions.`;
+  return `## Answer\n\nI found matching passages in your local documents. The on-device language model is not loaded, so this is a search summary rather than a synthesized interpretation.\n\n## Relevant details\n\n${lines.join('\n')}\n\n## To get a direct explanation\n\nDownload and load a model in **Settings → On-device model manager**, then ask again. Your selected mode will still limit the answer to your documents.`;
 }
 async function routeAssistant(text,mode,history=[],onToken=()=>{}){
   const safeHistory=history.map(m=>({role:m.role,text:samudraCleanBody(m.text||'')}));

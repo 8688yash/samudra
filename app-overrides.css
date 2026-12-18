@@ -1,0 +1,39 @@
+/* Daylight theme: neutralize the ocean-dark component fills and preserve readable contrast. */
+body.light{color-scheme:light;background:#f2f6f8;color:#172d3a;--bg:#f2f6f8;--sidebar:#ffffff;--surface:#ffffff;--surface-2:#edf3f6;--surface-3:#e2ebef;--line:#d7e2e8;--text:#172d3a;--muted:#526b78;--faint:#718895;--cyan:#167ba1;--cyan-dim:#d9edf4;--green:#227a60;--amber:#946313;--red:#a64242}
+body.light .main-area,body.light .page{background:#f2f6f8!important;color:#172d3a}
+body.light .sidebar{background:#fff!important;border-color:#d7e2e8}
+body.light .topbar{background:#ffffffed!important;border-color:#d7e2e8}
+body.light .nav-item{color:#4e6571}body.light .nav-item.active{background:#e6f1f5;color:#123d52;box-shadow:inset 2px 0 #167ba1}
+body.light .nav-item:hover,body.light .recent-item:hover,body.light .profile-button:hover{background:#edf3f6;color:#17313e}
+body.light .recent-item,body.light .profile-name small,body.light .workspace-label,body.light .section-heading{color:#617985}
+body.light .brand-word,body.light .profile-name strong,body.light .page-title,body.light .panel h2,body.light .panel h3{color:#172d3a}
+body.light .offline-card,body.light .panel,body.light .settings-panel,body.light .collection-card,body.light .suggestion-card,body.light .tool-card,body.light .knowledge-node,body.light .qbank-panel,body.light .publication-card{background:#fff!important;border-color:#d7e2e8;color:#172d3a;box-shadow:0 5px 18px #203b4a0b}
+body.light .offline-card{background:#edf6f4!important}
+body.light .offline-card strong,body.light .suggestion-card strong,body.light .collection-card h3,body.light .knowledge-node-copy strong,body.light .tool-card strong,body.light .setting-row strong{color:#1a3442}
+body.light .offline-card div span,body.light .suggestion-card small,body.light .collection-card p,body.light .knowledge-node-copy small,body.light .guide-lead,body.light .guide-article p,body.light .settings-copy,body.light .tool-card small{color:#526b78}
+body.light .composer,body.light .search-bar,body.light .inline-form input,body.light .note-input,body.light .setting-row select,body.light .search-bar input,body.light .modal input,body.light .modal select,body.light .modal textarea,body.light .calc-fields input,body.light .calc-fields select{background:#fff!important;color:#172d3a!important;border-color:#c9d9e1}
+body.light .composer{background:linear-gradient(180deg,#fff,#f1f8fb)!important;box-shadow:0 10px 30px #17364a14!important}
+body.light .composer textarea,body.light input,body.light textarea,body.light select{color:#172d3a}
+body.light .composer textarea::placeholder,body.light input::placeholder,body.light textarea::placeholder{color:#8296a0}
+body.light .mode-select-wrap{background:#f1f6f8!important;border-color:#d3e0e6!important}
+body.light .mode-select-wrap select{color:#284655!important}
+body.light .message-bubble{background:#fff!important;color:#263f4c!important;border-color:#d6e2e8!important;box-shadow:0 8px 25px #16394d0d!important}
+body.light .message.user .message-bubble{background:#e4f1f6!important;color:#17394b!important;border-color:#c8e1eb!important}
+body.light .response-label{color:#176c8b!important}body.light .message-actions button{color:#546e7b}
+body.light .guide-topic-summary,body.light .guide-topic-explanation,body.light .guide-source,body.light .qbank-exam-tools,body.light .qbank-session,body.light .mock-exam-session,body.light .modal-result{background:#f6fafb!important;border-color:#d6e2e8!important;color:#263f4c!important}
+body.light .guide-topic-summary p,body.light .guide-topic-explanation .guide-article p,body.light .modal p,body.light .modal label,body.light .modal-result{color:#405b68}
+body.light .knowledge-node-count{background:#e6f1f5;color:#176e8c}
+body.light .guide-visual{background:radial-gradient(ellipse at 50% 0%,#d7edf8,transparent 75%),#eaf3f7;border-color:#d1e3eb}
+body.light .modal{background:#fff!important;border-color:#d2e0e6;color:#172d3a;box-shadow:0 24px 80px #172d3a32}
+body.light .modal h2,body.light .modal strong,body.light .modal .guide-section-title{color:#172d3a}
+body.light .modal-backdrop{background:#172d3a52}
+body.light .disclaimer{background:#fff8e7!important;border-color:#eadbb5;color:#5e4b26}
+body.light .local-badge{background:#edf6f4;color:#276d59;border-color:#cce5dc}
+body.light .account-button,body.light .secondary-button{background:#f6fafb;color:#274451;border-color:#cad9e0}
+body.light .primary-button,body.light .send-button{background:#167ba1;color:#fff;border-color:#167ba1}
+body.light .danger-button{background:#fff2f0;color:#963e3a;border-color:#ebc7c2}
+body.light .qbank-option{background:#fff;color:#253f4c;border-color:#d2e0e6}
+body.light .qbank-option.correct{background:#e4f5ee;color:#1f694e}body.light .qbank-option.incorrect{background:#fff0ef;color:#9a3e3a}
+body.light .guide-verbatim{background:#f5f7ed;border-color:#dce3c5}body.light .guide-verbatim blockquote{color:#465333}
+body.light .voice-status{color:#176c8b}
+.voice-status{font-size:9px;color:#8bb6c9;min-width:0}.voice-button.voice-listening{color:#8af0d0!important;border-color:#4fcaa4;box-shadow:0 0 16px #4fcaa455;animation:voice-pulse 1.2s ease-in-out infinite}@keyframes voice-pulse{50%{opacity:.58;box-shadow:0 0 4px #4fcaa422}}
