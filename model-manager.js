@@ -2,7 +2,8 @@ import {env as hfEnv,pipeline,TextStreamer} from '@huggingface/transformers';
 
 export const SAMUDRA_MODELS=[
   {id:'smollm2-135m-wasm',label:'SmolLM2 · 135M · compact',repo:'onnx-community/SmolLM2-135M-Instruct-ONNX-GQA',ram:'Compact CPU model',download:'about 180 MB model files',url:'https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX-GQA'},
-  {id:'qwen25-05b-wasm',label:'Qwen2.5 · 0.5B · more capable',repo:'onnx-community/Qwen2.5-0.5B-Instruct',ram:'Larger memory requirement · slower on mobile',download:'about 786 MB model files',url:'https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct'}
+  {id:'qwen25-05b-wasm',label:'Qwen2.5 · 0.5B · balanced',repo:'onnx-community/Qwen2.5-0.5B-Instruct',ram:'About 1 GB free memory recommended',download:'about 786 MB model files',url:'https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct',dtype:'q4'},
+  {id:'qwen25-15b-wasm',label:'Qwen2.5 · 1.5B · highest quality · large download',repo:'onnx-community/Qwen2.5-1.5B-Instruct',ram:'High-memory device · ~1.8 GB CPU model or ~1.2 GB GPU model; several GB free memory recommended',download:'about 1.8 GB for CPU / WASM, or 1.2 GB with supported WebGPU',url:'https://huggingface.co/onnx-community/Qwen2.5-1.5B-Instruct',dtype:'q4',webgpuDtype:'q4f16'}
 ];
 let engine=null,activeId=null,busy=false;
 hfEnv.allowRemoteModels=true;
@@ -19,7 +20,10 @@ async function load(id,onProgress=()=>{}){
   try{
     if(engine&&activeId!==id)await unload();
     if(engine&&activeId===id)return{id,ready:true,runtime:'wasm'};
-    engine=await pipeline('text-generation',model.repo,{dtype:'q4',progress_callback:r=>{const p=Number(r.progress);onProgress({text:r.file?`Downloading ${r.file.split('/').pop()}…`:'Preparing compact CPU model…',progress:Number.isFinite(p)?Math.max(0,Math.min(1,p/100)):null})}});
+    const progress_callback=r=>{const p=Number(r.progress);onProgress({text:r.file?`Downloading ${r.file.split('/').pop()}…`:`Preparing ${model.label}…`,progress:Number.isFinite(p)?Math.max(0,Math.min(1,p/100)):null})};
+    const adapter=model.webgpuDtype&&navigator.gpu?await navigator.gpu.requestAdapter().catch(()=>null):null;
+    try{engine=await pipeline('text-generation',model.repo,{device:adapter?'webgpu':'wasm',dtype:adapter?model.webgpuDtype:(model.dtype||'q4'),progress_callback})}
+    catch(gpuError){if(!adapter)throw gpuError;onProgress({text:'GPU setup unavailable; trying the CPU model…',progress:null});engine=await pipeline('text-generation',model.repo,{device:'wasm',dtype:model.dtype||'q4',progress_callback})}
     activeId=id;localStorage.setItem(`samudra:model-ready:${id}`,'true');return{id,ready:true,runtime:'wasm'};
   }catch(error){localStorage.removeItem(`samudra:model-ready:${id}`);if(engine)engine.dispose?.();engine=null;activeId=null;throw error}
   finally{busy=false}

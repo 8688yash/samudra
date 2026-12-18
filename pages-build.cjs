@@ -17,5 +17,6 @@ fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 for (const file of files) fs.copyFileSync(path.join(root, file), path.join(output, file));
 fs.cpSync(path.join(root, 'vendor'), path.join(output, 'vendor'), { recursive: true });
+fs.cpSync(path.join(root, 'assets'), path.join(output, 'assets'), { recursive: true });
 fs.writeFileSync(path.join(output, '.nojekyll'), '');
 console.log(`Prepared ${files.length} app files and vendor assets for GitHub Pages.`);

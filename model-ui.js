@@ -8,13 +8,13 @@
   const autoDownload=$('#model-auto-download');if(autoDownload){autoDownload.checked=localStorage.getItem('samudra:auto-download')!=='false';autoDownload.onchange=()=>localStorage.setItem('samudra:auto-download',String(autoDownload.checked))}
   let working=false;
   const selected=()=>list.find(x=>x.id===select.value)||list[0];
-  const setRequirement=()=>{const m=selected();$('#model-requirement').textContent=`${m.ram||`About ${m.vram.toLocaleString()} MB GPU memory`} · ${m.download}`};
+  const setRequirement=()=>{const m=selected();$('#model-requirement').textContent=`${m.ram||`About ${m.vram.toLocaleString()} MB GPU memory`} · ${m.download}`;const card=$('#model-card-link');if(card){card.href=m.url;card.textContent=`${m.label} model card`}};
   async function refresh(){
     setRequirement();if(working)return;
     const model=selected(),supported=await window.SamudraModel.supports(model.id).catch(()=>false);
     loadButton.disabled=!supported;
     if(!supported){status.textContent='This browser lacks WebAssembly or browser storage support. Local file search remains available.';return}
-    try{const ready=await window.SamudraModel.cached(model.id);status.textContent=window.SamudraModel.isReady()&&window.SamudraModel.activeModel()===model.id?'Model loaded. On-device AI is ready.':ready?'Model is saved on this device. Tap Download / load to start chatting.':'CPU model is ready to download. It runs without a graphics processor in modern Android browsers.'}
+    try{const ready=await window.SamudraModel.cached(model.id);status.textContent=window.SamudraModel.isReady()&&window.SamudraModel.activeModel()===model.id?'Model loaded. On-device AI is ready.':ready?'Model is saved on this device. Tap Download / load to start chatting.':`${model.label} is ready to download. It can use CPU / WASM; the 1.5B option can also use supported WebGPU.`}
     catch{status.textContent='Model cache status is unavailable in this browser.'}
   }
   select.onchange=()=>{localStorage.setItem('samudra:model-id',select.value);refresh()};
