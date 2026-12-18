@@ -5,7 +5,7 @@ const path = require('node:path');
 const root = __dirname;
 const output = path.join(root, 'site');
 const files = [
-  'index.html', 'styles.css', 'question-bank.css', 'publication-library.css', 'manifest.webmanifest', 'service-worker.js',
+  'index.html', 'styles.css', 'question-bank.css', 'publication-library.css', 'knowledge-centre.css', 'manifest.webmanifest', 'service-worker.js',
   'icon.svg', 'logo.png', 'logo-192.png', 'knowledge-data.js', 'maritime-publications.js',
   'maritime-content.js', 'maritime-content-extra.js', 'maritime-content-expanded.js',
   'maritime-hierarchy.js', 'maritime-reference-2026.js', 'maritime-local-curriculum.js',

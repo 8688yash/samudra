@@ -2,6 +2,7 @@
 (()=>{'use strict';
 const A=window.SAMUDRA_ARTICLES||{}, H={};
 const node=(title,summary,content='',children=[],diagram='')=>({title,summary,content:content||summary,children,diagram});
+const articleSections=rows=>{const out=[];const visit=value=>{if(!Array.isArray(value))return;if(typeof value[0]==='string'&&typeof value[1]==='string'){out.push([value[0],value[1]]);return}for(const child of value)visit(child)};for(const row of rows||[])visit(row);return out};
 const rules=[
 ['Rule 1 · Application','Where the COLREG apply and how local or special rules relate.','Study the geographical scope, vessel coverage, traffic schemes adopted under the rules and the relationship to special local rules. Verify any applicable national or port requirements.'],
 ['Rule 2 · Responsibility','Responsibility for compliance, ordinary seamanship and special circumstances.','The rule frames responsibility: compliance does not remove the need for good seamanship, and special circumstances may require a departure from a literal action to avoid immediate danger. Apply this only with the full rule and professional judgement.'],
@@ -167,6 +168,6 @@ H['AIS & LRIT']={intro:'Browse AIS from static/voyage data through dynamic repor
  node('LRIT','Regulated long-range ship identification and tracking.','LRIT reporting and access differ from AIS broadcast. Data is handled under controlled arrangements for authorised users.',['Purpose and reporting','Shipborne equipment','Data centres and access','Testing and records'].map(x=>node(x,x,`Study ${x.toLowerCase()} under current SOLAS and Administration guidance.`)))
 ]};
 
-for(const [key,a]of Object.entries(A)){if(!H[key])H[key]={intro:a.lead||a.title,nodes:(a.sections||[]).map(([title,content],i)=>node(`${String(i+1).padStart(2,'0')} · ${title}`,content.slice(0,190),content,[],a.visual?.[i]?'concept':''))}}
+for(const [key,a]of Object.entries(A)){if(!H[key]){const sections=articleSections(a.sections);H[key]={intro:a.lead||a.title,nodes:sections.map(([title,content],i)=>node(`${String(i+1).padStart(2,'0')} · ${title}`,content.slice(0,190),content,[],a.visual?.[i]?'concept':'')),references:a.references||[]};if(!sections.length)H[key].nodes=[node(a.title||key,'Topic overview',a.lead||'Open the source reference for a full explanation.')];}}
 window.SAMUDRA_HIERARCHIES=H;
 })();

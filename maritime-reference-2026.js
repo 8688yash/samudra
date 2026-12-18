@@ -3,7 +3,7 @@
 (()=>{'use strict';
 const K=window.SAMUDRA_KNOWLEDGE,H=window.SAMUDRA_HIERARCHIES;
 const n=(title,summary,content='',children=[],diagram='')=>({title,summary,content:content||summary,children,diagram});
-const group=(title,summary,children)=>n(title,summary,summary,children);
+const group=(title,summary,children)=>{if(Array.isArray(summary)&&children===undefined){const topics=summary;return n(title,`${topics.length} study topics · expandable chapter map`,topics.map(x=>x.title).slice(0,5).join(' · '),topics)}const subtopics=Array.isArray(children)?children:[];return n(title,String(summary||`${subtopics.length} study topics`),String(summary||`${subtopics.length} study topics`),subtopics)};
 const leaf=(title,summary,content)=>n(title,summary,content);
 const rule=(title,summary,content)=>leaf(title,summary,content);
 
