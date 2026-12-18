@@ -1,11 +1,11 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Samudra AI — Maritime Intelligence",
   "short_name": "Samudra AI",
   "description": "A private, offline-minded maritime learning and productivity workspace.",
   "lang": "en",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#030609",
@@ -19,13 +19,13 @@
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any",
-      "src": "/logo.png"
+      "src": "./logo.png"
     },
     {
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any",
-      "src": "/logo-192.png"
+      "src": "./logo-192.png"
     }
   ]
 }
