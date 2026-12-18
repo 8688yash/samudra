@@ -7,6 +7,8 @@
 - Immediate right/wrong feedback and a source link on MCQ answers.
 - Written prompts intentionally show no fabricated model answer.
 - Completed attempts are stored locally on the device; no cross-device sync or analytics page is connected.
+- Timed mock exams randomly select available questions, enforce a countdown, hide feedback until submission, score MCQs and store a local attempt summary. Written responses are not auto-graded.
+- A compact local mock-attempt count and average is displayed.
 
 This is an initial sample, not a complete question bank. Questions are not copied from BrightMariner. Its exam category organization can inform navigation, but its terms restrict copying its protected content and design.
 
@@ -16,7 +18,7 @@ This is an initial sample, not a complete question bank. Questions are not copie
 - Exam blueprint and subject/topic filters.
 - Numerical questions with units and tolerances.
 - Descriptive question rubrics and reviewed model answers.
-- Timed mock exams, pause/resume and attempt review.
+- Pause/resume and restoration of an in-progress attempt after app closure.
 - Bookmarks, wrong-answer review, progress and topic analytics.
 - Offline pack/index/version and optional account sync.
 - Author/source/reuse rights, reviewer and approval status on every question.

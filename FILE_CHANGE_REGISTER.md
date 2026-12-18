@@ -16,6 +16,9 @@
 | `maritime-publications.js` | New source/edition/access/rights metadata and outlines. |
 | `question-bank.js` | New authored practice content and self-paced exam/topic selection; completion attempts persisted locally. |
 | `question-bank.css` | New question-bank styles. |
+| `exam-engine.js` | Timed mock exams, countdown, question navigation, post-submit review and local score summary. |
+| `.github/workflows/validate.yml` | Pull request and main-branch build, syntax, packaging and offline-shell validation. |
+| `scripts/check-pages-package.cjs` | Checks local page asset references and required offline-shell modules. |
 | `service-worker.js` | Precaches new application modules; keep large user-selectable content out of app shell. |
 | `pages-build.cjs` | Adds new static assets to GitHub Pages output allowlist. |
 | `package.json`, `package-lock.json` | Browser inference dependency/build changes. |
