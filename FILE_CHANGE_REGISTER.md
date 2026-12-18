@@ -41,3 +41,18 @@
 ## Important exclusions
 
 The browser model bundle contains runtime code only; model weights are fetched and cached by the browser. No private keys, official paid publication text, third-party proprietary question bank, APK/AAB, server CMS, database deployment or production deployment is included. These are not represented as completed.
+
+## Latest development increment
+
+| File | Change |
+|---|---|
+| `maritime-detail-notes.js` | Added Samudra-authored explanations for 41 COLREG rules, SOLAS chapter overviews, MARPOL annex overviews, the 17 FSS chapters and selected navigation/radio instrument topics; links to primary IMO/ITU material. |
+| `app.js` | Renders multi-section topic explanations, adds topic diagrams and routes voice questions to speech output when available. |
+| `index.html` | Adds the microphone action beside the chat send control and exposes the advanced model choice; loads the detail content after hierarchy extensions. |
+| `model-manager.js` | Adds the optional high-memory Qwen3 1.7B ONNX model. |
+| `assistant-routing.js` | Clarifies source/model provenance and ensures no-source answers identify that no external references were consulted. |
+| `server.js` | Strengthens online answer scoping and structured response instructions. |
+| `app-overrides.css` | Adds daylight theme and microphone status styling. |
+| `question-bank.js` | Adds original scenario MCQs and written prompts (from the preceding increment). |
+| `service-worker.js`, `pages-build.cjs` | Cache and package the new detail module and theme stylesheet. |
+| `README.md`, `MARITIME_CONTENT_PLAN.md` | Update model, voice, content scope and known limitations. |

@@ -8,7 +8,7 @@ const files = [
   'index.html', 'styles.css', 'question-bank.css', 'publication-library.css', 'knowledge-centre.css', 'app-overrides.css', 'manifest.webmanifest', 'service-worker.js',
   'icon.svg', 'logo.png', 'logo-192.png', 'knowledge-data.js', 'maritime-publications.js',
   'maritime-content.js', 'maritime-content-extra.js', 'maritime-content-expanded.js',
-  'maritime-hierarchy.js', 'maritime-reference-2026.js', 'maritime-local-curriculum.js',
+  'maritime-hierarchy.js', 'maritime-detail-notes.js', 'maritime-reference-2026.js', 'maritime-local-curriculum.js',
   'maritime-local-systems.js', 'maritime-topic-categorizer.js', 'calculators.js',
   'online-ai.js', 'app.js', 'assistant-routing.js', 'learning.js', 'question-bank.js', 'exam-engine.js', 'publication-library.js', 'model-ui.js', 'auth.js'
 ];

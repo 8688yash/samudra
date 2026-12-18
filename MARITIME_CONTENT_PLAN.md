@@ -24,3 +24,13 @@ Clearly distinguish official source wording, public-domain text, licensed excerp
 ## Current limits
 
 This increment does not create the full subject corpus, detailed chapter-by-chapter official statutory text, complete diagrams or continuously updated amendment service. Content needs staged research, technical review and source validation. A source page being online or downloadable does not automatically grant republication rights.
+
+## This development increment
+
+- Added separately labeled Samudra-authored study/application/verification explanations for all 41 COLREG rules and updated the reader to display these sections as an article.
+- Expanded all 17 SOLAS chapter overview nodes and all six MARPOL Annex overview nodes with scope and study guidance.
+- Rebuilt the FSS Code index as its 17 chapter structure with chapter-specific original descriptions.
+- Expanded selected compass, radar/ARPA, ECDIS, AIS and GMDSS details using primary IMO/ITU references and wired those references into the source area.
+- Added topic-specific vector diagrams or illustrations at leaf-topic level and placed the voice microphone beside the chat send control.
+
+The content layer remains staged. This increment does not provide the requested 1,000 words or four to five unique photographs for every hierarchy node, does not reproduce complete statutory texts, and has not undergone independent maritime-subject-matter review. Source links are the controlling authority; these explanations are not shipboard procedures.

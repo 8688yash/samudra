@@ -37,3 +37,5 @@ body.light .qbank-option.correct{background:#e4f5ee;color:#1f694e}body.light .qb
 body.light .guide-verbatim{background:#f5f7ed;border-color:#dce3c5}body.light .guide-verbatim blockquote{color:#465333}
 body.light .voice-status{color:#176c8b}
 .voice-status{font-size:9px;color:#8bb6c9;min-width:0}.voice-button.voice-listening{color:#8af0d0!important;border-color:#4fcaa4;box-shadow:0 0 16px #4fcaa455;animation:voice-pulse 1.2s ease-in-out infinite}@keyframes voice-pulse{50%{opacity:.58;box-shadow:0 0 4px #4fcaa422}}
+.composer-bottom .voice-button{flex:0 0 36px;width:36px;height:36px;border:1px solid #294b60;border-radius:50%;display:grid;place-items:center;background:#0d202c;color:#9dccdf}.composer-bottom .voice-button svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.composer-bottom .voice-button.voice-listening{background:#103a35}.composer-bottom .voice-status{max-width:155px;text-align:right}
+body.light .composer-bottom .voice-button{background:#f0f7f9;border-color:#c8dde5;color:#176c8b}
