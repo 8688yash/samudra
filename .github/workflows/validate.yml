@@ -1,0 +1,38 @@
+name: Validate Samudra PWA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build browser assets
+        run: npm run build
+      - name: Prepare GitHub Pages package
+        run: node pages-build.cjs
+      - name: Check first-party JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in ./*.js; do
+            [[ "$file" == "./model-manager.js" ]] && continue
+            node --check "$file"
+          done
+      - name: Check packaged page references
+        run: node scripts/check-pages-package.cjs

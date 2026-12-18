@@ -9,6 +9,7 @@ No project test runner or automated test suite was present in the initial packag
 - Run production and Pages build scripts.
 - Run `node --check` on first-party JavaScript files.
 - Check all `index.html` script/style references exist and Pages allowlist includes required files.
+- CI now runs the build, Pages packaging, first-party syntax checks and offline-shell asset checks on pull requests and main pushes.
 - Verify no duplicate shell entries and that shell caching excludes user documents/model weights.
 - Exercise app navigation, publication filtering/detail, question selection/answer/completion/new attempt and mode routing in a browser.
 

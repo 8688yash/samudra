@@ -10,7 +10,7 @@ const files = [
   'maritime-content.js', 'maritime-content-extra.js', 'maritime-content-expanded.js',
   'maritime-hierarchy.js', 'maritime-reference-2026.js', 'maritime-local-curriculum.js',
   'maritime-local-systems.js', 'maritime-topic-categorizer.js', 'calculators.js',
-  'online-ai.js', 'app.js', 'assistant-routing.js', 'learning.js', 'question-bank.js', 'publication-library.js', 'model-ui.js', 'auth.js'
+  'online-ai.js', 'app.js', 'assistant-routing.js', 'learning.js', 'question-bank.js', 'exam-engine.js', 'publication-library.js', 'model-ui.js', 'auth.js'
 ];
 
 fs.rmSync(output, { recursive: true, force: true });
